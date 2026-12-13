@@ -18,5 +18,6 @@ env.SCALE_DEVELOP        = "T"
 env.SCALE_NETCDF_INCLUDE = "-I${SCALE_NETCDF_C}/include -I${SCALE_NETCDF_F}/include"
 env.SCALE_NETCDF_LIBS    = "-L${SCALE_NETCDF_F}/lib -lnetcdff  -L${SCALE_NETCDF_C}/lib -lnetcdf -L${SCALE_HDF}/lib  -lm"
 env.AQUARIUS_GROUP       = "gz06"
+env.AQUARIUS_NETCDF_PREFIX = "/work/gz06/n49000/lib/"
 env.SCALE_ARTIFACT_DIR   = "/home/ykawai/Qsync2/Jenkins/"
 
