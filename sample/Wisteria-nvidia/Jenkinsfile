@@ -29,7 +29,7 @@ try{
       load "${workspace}/jenkins-scripts/common.groovy"
 
       dir("FE-Project/FElib/src") {
-          sh "which mpifrtpx"
+          sh "which mpif90"
 
           stage ("cleanup") {
               sh "make allclean"
@@ -41,7 +41,7 @@ try{
       }
 
       dir("FE-Project/sample") {
-        sh "which mpifrtpx"
+        sh "which mpif90"
 
 
         def sample_dir_path = pwd()
