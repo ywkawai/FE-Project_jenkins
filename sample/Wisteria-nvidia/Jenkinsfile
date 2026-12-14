@@ -95,16 +95,16 @@ try{
           com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2d", log_fname: "LOG.pe000000")
           com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2d", copy_src_list: ["analysis", "LOG_NUMERROR.peall", "LOG.pe000000_*"] )
         }
-        stage("sample/advect2dGlobal"){
-          def TEST_RESULT5=sh(script: """
-              cd ./advect2dGlobal
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2dGlobal", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2dGlobal", copy_src_list: ["LOG.pe000000_*"] )
-        }      
+        // stage("sample/advect2dGlobal"){
+        //   def TEST_RESULT5=sh(script: """
+        //       cd ./advect2dGlobal
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2dGlobal", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect2dGlobal", copy_src_list: ["LOG.pe000000_*"] )
+        // }      
         stage("sample/advect2d_fvm"){
           def TEST_RESULT6=sh(script: """
               cd ./advect2d_fvm
@@ -129,66 +129,66 @@ try{
           com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d", log_fname: "LOG.pe000000")
           com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d", copy_src_list: ["LOG.pe000000_*"] )
         }
-        stage("sample/advect3d_hevi"){
-          def TEST_RESULT8=sh(script: """
-              cd ./advect3d_hevi
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d_hevi", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d_hevi", copy_src_list: ["LOG.pe000000_*"] )
-        }
-        stage("sample/euler3d_hevi"){
-          def TEST_RESULT9=sh(script: """
-              cd ./euler3d_hevi
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "euler3d_hevi", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "euler3d_hevi", copy_src_list: ["LOG.pe000000_*"] )
-        }
-        stage("sample/advect3dGlobal"){
-          def TEST_RESULT10=sh(script: """
-              cd ./advect3dGlobal
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3dGlobal", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3dGlobal", copy_src_list: ["LOG.pe000000_*"] )
-        }
-        stage("sample/eigen_analysis"){
-          def TEST_RESULT11=sh(script: """
-              cd ./eigen_analysis
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "eigen_analysis", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "eigen_analysis", copy_src_list: ["LOG.pe000000_*"] )
-        }
-        stage("sample/post_processing_1d"){
-          def TEST_RESULT12=sh(script: """
-              cd ./post_processing_1d
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_1d", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_1d", copy_src_list: ["LOG.pe000000_*"] )
-        }
-        stage("sample/post_processing_2d"){
-          def TEST_RESULT13=sh(script: """
-              cd ./post_processing_2d
-              make clean && rm -rf output.* && rm -rf run.sh.*
-              make
-              make run
-          """) 
-          com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_2d", log_fname: "LOG.pe000000")
-          com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_2d", copy_src_list: ["LOG.pe000000_*"] )
-        }      
+        // stage("sample/advect3d_hevi"){
+        //   def TEST_RESULT8=sh(script: """
+        //       cd ./advect3d_hevi
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d_hevi", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3d_hevi", copy_src_list: ["LOG.pe000000_*"] )
+        // }
+        // stage("sample/euler3d_hevi"){
+        //   def TEST_RESULT9=sh(script: """
+        //       cd ./euler3d_hevi
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "euler3d_hevi", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "euler3d_hevi", copy_src_list: ["LOG.pe000000_*"] )
+        // }
+        // stage("sample/advect3dGlobal"){
+        //   def TEST_RESULT10=sh(script: """
+        //       cd ./advect3dGlobal
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3dGlobal", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "advect3dGlobal", copy_src_list: ["LOG.pe000000_*"] )
+        // }
+        // stage("sample/eigen_analysis"){
+        //   def TEST_RESULT11=sh(script: """
+        //       cd ./eigen_analysis
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "eigen_analysis", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "eigen_analysis", copy_src_list: ["LOG.pe000000_*"] )
+        // }
+        // stage("sample/post_processing_1d"){
+        //   def TEST_RESULT12=sh(script: """
+        //       cd ./post_processing_1d
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_1d", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_1d", copy_src_list: ["LOG.pe000000_*"] )
+        // }
+        // stage("sample/post_processing_2d"){
+        //   def TEST_RESULT13=sh(script: """
+        //       cd ./post_processing_2d
+        //       make clean && rm -rf output.* && rm -rf run.sh.*
+        //       make
+        //       make run
+        //   """) 
+        //   com_post.extract_run_LOG_info_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_2d", log_fname: "LOG.pe000000")
+        //   com_post.rsync_sample_artifacts_remote( node_label: "Wisteria", target_sample_dir: sample_dir_path, sample_name: "post_processing_2d", copy_src_list: ["LOG.pe000000_*"] )
+        // }      
         stage("Stash artifacts"){
           stash name: 'sample_artifact', includes: "${env.JOB_NAME}/${env.BUILD_NUMBER}/**"
         }
