@@ -9,12 +9,13 @@ TESTNAME = ""
 TESTTYPE = ""
 VERSION  = "XXXXXXX"
 STAMP    = "000000000000"
+TIMEOUT_HOURS = 12
 
 def buildStatus = "SUCCESS"
 
 try{
   node("Wisteria") {
-    timestamps {
+    timeout(time: TIMEOUT_HOURS, unit: "HOURS") { timestamps {
       def workspace = pwd()
       sh "mkdir -p jenkins-scripts"
 
@@ -193,16 +194,16 @@ try{
           stash name: 'sample_artifact', includes: "${env.JOB_NAME}/${env.BUILD_NUMBER}/**"
         }
       }
-    }
+    }}
   }
 
   node('master') {
-    timestamps {  
+    timeout(time: TIMEOUT_HOURS, unit: "HOURS") { timestamps {
       stage("Unstash & Copy artifacts"){
         unstash 'sample_artifact'
         sh "rsync -tpgvr --mkpath ${env.JOB_NAME}/${env.BUILD_NUMBER} ${env.SCALE_ARTIFACT_DIR}/${env.JOB_NAME}/"
       }
-    }
+    }}
   }
 
 } catch (err) {
@@ -211,6 +212,6 @@ try{
 } finally {
   slackSend(
       color: buildStatus == "SUCCESS" ? "good" : "danger",
-      message: "${buildStatus}: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}"
+      message: "${buildStatus}: ${env.JOB_NAME} #${env.BUILD_NUMBER}\nFE-Project: ${BRANCH} @ ${VERSION}\n${env.BUILD_URL}"
   )
 }

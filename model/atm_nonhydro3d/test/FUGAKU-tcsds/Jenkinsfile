@@ -9,6 +9,7 @@ TESTNAME = ""
 TESTTYPE = ""
 VERSION  = "XXXXXXX"
 STAMP    = "000000000000"
+TIMEOUT_HOURS = 72
 
 def testlist1 = new Object[14][2]
 testlist1[ 0] = [ "tracer_advection     ", "                          " ]
@@ -38,7 +39,7 @@ def buildStatus = "SUCCESS"
 
 try{
   node("FUGAKU") {
-    timestamps {
+    timeout(time: TIMEOUT_HOURS, unit: "HOURS") { timestamps {
       def workspace = pwd()
       sh "mkdir -p jenkins-scripts"
 
@@ -116,16 +117,16 @@ try{
           stash name: 'testsuite_artifact', includes: "${env.JOB_NAME}/${env.BUILD_NUMBER}/**"
         }
       }
-    }
+    }}
   }
 
   node('master') {
-    timestamps {  
+    timeout(time: TIMEOUT_HOURS, unit: "HOURS") { timestamps {
       stage("Unstash & Copy artifacts"){
         unstash 'testsuite_artifact'
         sh "rsync -tpgvr --mkpath ${env.JOB_NAME}/${env.BUILD_NUMBER} ${env.SCALE_ARTIFACT_DIR}/${env.JOB_NAME}/"
       }
-    }
+    }}
   }
 
 } catch (err) {
@@ -134,6 +135,6 @@ try{
 } finally {
   slackSend(
       color: buildStatus == "SUCCESS" ? "good" : "danger",
-      message: "${buildStatus}: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}"
+      message: "${buildStatus}: ${env.JOB_NAME} #${env.BUILD_NUMBER}\nFE-Project: ${BRANCH} @ ${VERSION}\n${env.BUILD_URL}"
   )
 }

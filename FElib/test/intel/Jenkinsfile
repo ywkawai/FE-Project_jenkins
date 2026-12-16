@@ -9,9 +9,10 @@ TESTNAME = ""
 TESTTYPE = ""
 VERSION  = "XXXXXXX"
 STAMP    = "000000000000"
+TIMEOUT_HOURS = 6
 
 node("master") {
-  timestamps {
+  timeout(time: TIMEOUT_HOURS, unit: "HOURS") { timestamps {
     def workspace = pwd()
     sh "mkdir -p jenkins-scripts"
 
@@ -162,5 +163,5 @@ node("master") {
         """) 
       }           
     }
-  }
+  }}
 }
